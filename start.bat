@@ -1,0 +1,16 @@
+@echo off
+echo Node.js surumunu kontrol ediyorum...
+node --version
+echo.
+echo NPM surumunu kontrol ediyorum...  
+npm --version
+echo.
+echo Eski dosyalari siliyorum...
+if exist node_modules rmdir /s /q node_modules
+if exist package-lock.json del package-lock.json
+echo.
+echo Bagimliliklari yukluyor...
+npm install
+echo.
+echo Proje baslatiliyor...
+npm run dev
